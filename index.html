@@ -548,6 +548,12 @@ footer a{display:inline-block;padding-block:12px}
   }
 
   async function play(){
+    if(running)return;
+    var wd=setTimeout(function(){if(running)finishStatic()},14000);
+    try{await playInner()}catch(e){finishStatic()}
+    clearTimeout(wd);
+  }
+  async function playInner(){
     if(running)return; running=true; cancelled=false;
     window.scrollTo(0,0);
     body.classList.remove('static');
