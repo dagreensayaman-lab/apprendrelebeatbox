@@ -621,10 +621,10 @@ footer a{display:inline-block;padding-block:12px}
     if(!lab&&a.tagName==='A'){var h=a.getAttribute('href')||'';if(/lyrebirdbeatbox\.com/.test(h))lab=(/reserver/.test(h)?'lyrebird-visio':(/cours\//.test(h)?'lyrebird-formation':'lyrebird'))+':'+(a.textContent||'').trim().slice(0,40);else if(/youtube\.com/.test(h))lab='youtube:'+(a.textContent||'').trim().slice(0,30);else if(/wa\.me/.test(h))lab='whatsapp'}
     if(lab)track('clic',lab);
   });
-  /* Bandeau cours en groupe: apparaît 10 s après l'arrivée sur le site PTK, se cache près du bloc final, mémorisé 7 jours si fermé */
+  /* Bandeau cours en groupe: apparaît 10 s après l'arrivée sur le site PTK, se cache près du bloc final, mémorisé 24 h si fermé */
   (function(){var bar=document.getElementById('gbar'),ptk=document.getElementById('ptk'),fin=document.getElementById('rejoindre');if(!bar||!ptk)return;
     var KEY='kgbar',closed=false,inFin=false,since=0,seen=false;
-    try{var t=localStorage.getItem(KEY);if(t&&Date.now()-Number(t)<6048e5)closed=true}catch(x){}
+    try{var t=localStorage.getItem(KEY);if(t&&Date.now()-Number(t)<864e5)closed=true}catch(x){}
     if(closed)return;
     function upd(){var vis=ptk.offsetParent!==null;if(vis&&!since)since=Date.now();var want=vis&&since&&Date.now()-since>=10000&&!inFin&&!closed;bar.classList.toggle('on',!!want);if(want&&!seen){seen=true;track('bandeau','cours-groupe-vu')}}
     setInterval(upd,1000);
