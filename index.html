@@ -233,6 +233,18 @@ footer a{display:inline-block;padding-block:12px}
 
 /* charte PTK : DynaPuff pour titres, boutons, pastilles */
 .pnav a,.pnav button,h1:not(#old h1),h2,h3,.btn,.tag,.badges span,.dots button,.lnav button,.soonbtn,dialog#soon h3,dialog#soon button{font-family:'DynaPuff','Nunito',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.01em}
+
+/* ---------- Bandeau cours en groupe gratuits ---------- */
+#gbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;padding:0 var(--gutr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gut);pointer-events:none;transform:translateY(130%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),visibility 0s .45s}
+#gbar.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),visibility 0s}
+#gbar .in{pointer-events:auto;position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;max-width:680px;width:100%;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:12px 46px 12px 12px;box-shadow:0 4px 0 rgba(0,0,0,.16),0 10px 28px rgba(0,0,0,.25)}
+#gbar .gi{width:48px;height:48px;border-radius:14px;background:#dff3fb;padding:4px;flex:none}
+#gbar p{margin:0;flex:1 1 180px;font-weight:800;font-size:15px;line-height:1.25}
+#gbar p b{display:block;font-weight:900;font-size:16px}
+#gbar .btn{padding:10px 16px;font-size:15px;white-space:nowrap;margin-left:auto}
+#gbar .x{position:absolute;top:6px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:#eef6fb;color:var(--ink);font-weight:900;font-size:18px;line-height:1;cursor:pointer;padding:0}
+@media(max-width:520px){#gbar .btn{flex:1 1 100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){#gbar,#gbar.on{transition:none}}
 </style>
 </head>
 <body>
@@ -394,6 +406,13 @@ footer a{display:inline-block;padding-block:12px}
       <span>Une question ? Écris-moi depuis <a href="https://keumartbeatbox.com/contact/" target="_blank" rel="noopener" data-track="contact-site">ma page contact</a>.</span>
     </footer>
   </main>
+
+  <aside id="gbar" aria-label="Cours en groupe gratuits"><div class="in">
+    <img class="gi" src="icons/groupe.svg" alt="" width="48" height="48">
+    <p><b>Cours en groupe, gratuits</b>En visio, pour débutants. Viens essayer !</p>
+    <a class="btn b-cyan" href="https://www.lyrebirdbeatbox.com/fr/cours-de-beatbox-gratuit-en-ligne-debutants/?utm_source=apprendre-ptk&amp;utm_medium=bandeau&amp;utm_campaign=cours-groupe" target="_blank" rel="noopener" data-track="cours-groupe-bandeau">Je m'inscris</a>
+    <button type="button" class="x" id="gbarx" aria-label="Fermer">×</button>
+  </div></aside>
 </div>
 
 <dialog id="soon" aria-labelledby="soont">
@@ -602,6 +621,16 @@ footer a{display:inline-block;padding-block:12px}
     if(!lab&&a.tagName==='A'){var h=a.getAttribute('href')||'';if(/lyrebirdbeatbox\.com/.test(h))lab=(/reserver/.test(h)?'lyrebird-visio':(/cours\//.test(h)?'lyrebird-formation':'lyrebird'))+':'+(a.textContent||'').trim().slice(0,40);else if(/youtube\.com/.test(h))lab='youtube:'+(a.textContent||'').trim().slice(0,30);else if(/wa\.me/.test(h))lab='whatsapp'}
     if(lab)track('clic',lab);
   });
+  /* Bandeau cours en groupe: apparaît 10 s après l'arrivée sur le site PTK, se cache près du bloc final, mémorisé 7 jours si fermé */
+  (function(){var bar=document.getElementById('gbar'),ptk=document.getElementById('ptk'),fin=document.getElementById('rejoindre');if(!bar||!ptk)return;
+    var KEY='kgbar',closed=false,inFin=false,since=0,seen=false;
+    try{var t=localStorage.getItem(KEY);if(t&&Date.now()-Number(t)<6048e5)closed=true}catch(x){}
+    if(closed)return;
+    function upd(){var vis=ptk.offsetParent!==null;if(vis&&!since)since=Date.now();var want=vis&&since&&Date.now()-since>=10000&&!inFin&&!closed;bar.classList.toggle('on',!!want);if(want&&!seen){seen=true;track('bandeau','cours-groupe-vu')}}
+    setInterval(upd,1000);
+    if('IntersectionObserver' in window&&fin)new IntersectionObserver(function(e){inFin=e[0].isIntersecting;upd()}).observe(fin);
+    document.getElementById('gbarx').addEventListener('click',function(){closed=true;try{localStorage.setItem(KEY,String(Date.now()))}catch(x){}track('clic','bandeau-fermer');upd()});
+  })();
   var soon=$('#soon');
   ['#soonbtn','#soonbtn2','#soonbtn3'].forEach(function(s){var el=$(s);if(el)el.addEventListener('click',function(){$('#soonmsg').textContent='';$('#soonform').classList.remove('done');$('#soonsend').disabled=false;try{soon.showModal()}catch(x){soon.setAttribute('open','')}})});
   $('#soonclose').addEventListener('click',function(){soon.close()});
