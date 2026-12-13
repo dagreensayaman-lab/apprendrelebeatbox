@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Apprendre le Beatbox avec Keumart</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@700&family=Nunito:wght@400;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"PTK Beatbox";src:url("fonts/PTKBeatbox-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"PTK Texte";src:url("fonts/PTKTexte-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"PTK Texte";src:url("fonts/PTKTexte-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+</style>
 <style>
 /* Prototype local. Deux looks: ancien (noir/rouge) puis PTK (bleu, cartes blanches, ombres franches) repris de BBX Hero. */
 :root{
@@ -13,7 +16,7 @@
   --pink:#f58bb0; --cyan:#7fd6f0; --yel:#ffe27a; --vio:#b9a2f0; --ok:#3fbf6f;
   --cP:#f58bb0; --cT:#ffe27a; --cK:#7fd6f0; --cPf:#b9a2f0; --cKs:#7fd6f0;
   --old-bg:#0b0b0b; --old-red:#d3202a; --old-ink:#f2f2f2;
-  --font:'Nunito',system-ui,sans-serif; --hud:'Press Start 2P',ui-monospace,monospace;
+  --font:'PTK Texte',system-ui,sans-serif; --hud:'PTK Beatbox',system-ui,sans-serif;
   --gut:max(16px,env(safe-area-inset-left,0px)); --gutr:max(16px,env(safe-area-inset-right,0px));
 }
 *{box-sizing:border-box}
@@ -231,8 +234,10 @@ footer a{display:inline-block;padding-block:12px}
 .card.hi:not(.lv):not(.lesson)>.ico{position:static;float:right;margin:0 0 6px 12px}
 .card.hi:not(.lv):not(.lesson) h3{padding-right:0}
 
-/* charte PTK : DynaPuff pour titres, boutons, pastilles */
-.pnav a,.pnav button,h1:not(#old h1),h2,h3,.btn,.tag,.badges span,.dots button,.lnav button,.soonbtn,dialog#soon h3,dialog#soon button{font-family:'DynaPuff','Nunito',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.01em}
+/* charte PTK 13/12/2026 : PTK Beatbox pour titres et pastilles (un seul style), PTK Texte pour le reste */
+.pnav a,.pnav button,h1:not(#old h1),h2,h3,.btn,.tag,.badges span,.dots button,.lnav button,.soonbtn,dialog#soon h3,dialog#soon button{font-family:'PTK Beatbox','PTK Texte',system-ui,sans-serif!important;font-weight:400!important;letter-spacing:.01em}
+.lv .tag,.lesson .tag,.bubble,.tile b,.step,.dots button,.brand{font-family:'PTK Beatbox','PTK Texte',system-ui,sans-serif!important;font-weight:400!important}
+.lv .tag,.lesson .tag{text-transform:uppercase}
 
 /* ---------- Bandeau cours en groupe gratuits ---------- */
 #gbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;padding:0 var(--gutr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gut);pointer-events:none;transform:translateY(130%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),visibility 0s .45s}
